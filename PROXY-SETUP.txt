@@ -1,0 +1,16 @@
+YARIGA YARI – HLS Edge Relay
+
+This build routes HLS (.m3u8) manifests and their segment/key URI references through a Netlify Edge Function. Non-HLS embeds remain direct. The relay streams segment bodies and rewrites nested playlist URLs.
+
+IMPORTANT SETUP
+1. Deploy this folder to the existing Netlify site.
+2. In Netlify Site configuration > Environment variables, set HLS_PROXY_HOSTS to a comma-separated list of hostnames you are authorized to relay, for example: edge01.cdn.omxx.net,another-authorized-cdn.example
+3. Redeploy after changing environment variables.
+4. The function intentionally rejects hosts not on the allowlist and redirects to unapproved hosts. Do not use it as an open proxy.
+
+LIMITATIONS
+- This cannot guarantee zero buffering, zero latency, or unchanged quality; those depend on the upstream CDN, bandwidth, bitrate, and segment availability.
+- It does not bypass DRM, authentication, geo-restrictions, paywalls, or provider access controls. The provider must permit your use and the edge runtime must be able to fetch it.
+- For encrypted HLS, keys are fetched only if their URI is on an allowlisted host and the provider permits access.
+- Configure every legitimate segment/key/redirect hostname in HLS_PROXY_HOSTS.
+- Netlify Edge bandwidth/limits and upstream rate limits still apply.

@@ -1,0 +1,54 @@
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Permitted-Cross-Domain-Policies = "none"
+    X-Content-Type-Options = "nosniff"
+    Permissions-Policy = "autoplay=*, fullscreen=*, picture-in-picture=*, encrypted-media=*"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/watch.html"
+  [headers.values]
+    Content-Security-Policy = "sandbox allow-scripts allow-same-origin allow-presentation allow-modals allow-popups allow-forms allow-pointer-lock"
+
+[[headers]]
+  for = "/m/*"
+  [headers.values]
+    Content-Security-Policy = "sandbox allow-scripts allow-same-origin allow-presentation allow-modals allow-popups allow-forms allow-pointer-lock"
+
+[[headers]]
+  for = "/player.html"
+  [headers.values]
+    Content-Security-Policy = "sandbox allow-scripts allow-same-origin allow-presentation allow-modals allow-popups allow-forms allow-pointer-lock"
+
+[[headers]]
+  for = "/p/*"
+  [headers.values]
+    Content-Security-Policy = "sandbox allow-scripts allow-same-origin allow-presentation allow-modals allow-popups allow-forms allow-pointer-lock"
+
+[[redirects]]
+  from = "/m/*"
+  to = "/watch.html"
+  status = 200
+
+[[redirects]]
+  from = "/p/*"
+  to = "/player.html"
+  status = 200
+
+[[edge_functions]]
+  function = "hls-proxy"
+  path = "/.netlify/edge-functions/hls-proxy"

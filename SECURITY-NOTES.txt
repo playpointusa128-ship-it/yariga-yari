@@ -1,0 +1,16 @@
+YARIGA YARI — direct-stream security notes
+
+Implemented in this build (no proxy):
+- Referrer-Policy is set to no-referrer in Netlify response headers and HTML metadata.
+- Player iframes use referrerpolicy=no-referrer, so the site URL is not sent as the Referer to third-party embeds.
+- HSTS is enabled for HTTPS deployments; MIME sniffing protection and the existing permissions policy remain enabled.
+- Direct playback architecture is unchanged: HLS.js/native playback requests go to the original third-party stream host.
+
+Important limitations (cannot be solved by front-end-only code):
+- A stream URL used by a browser player can be found by a technically capable viewer in DevTools/Network.
+- The current application stores stream URLs in Firebase Realtime Database and fetches them in public client-side code.
+- Referrer policy does not hide the M3U8 URL, encrypt the stream, prevent screen recording, or enforce domain restrictions at the provider.
+- True URL confidentiality / anti-hotlinking requires cooperation from the stream provider (signed short-lived URLs, allowed-origin/IP policy, or DRM). Those controls cannot be added to arbitrary third-party M3U8 URLs from this static Netlify site without a provider-supported mechanism or a server-side gateway.
+- The current Admin check in js/db.js is client-side only (password/email comparison and localStorage flag). It is not secure authentication. Before relying on Admin controls, configure Firebase Authentication and restrictive Realtime Database Security Rules; do not rely on the browser-side check.
+
+No proxy, rewrite proxy, or stream relay has been added.

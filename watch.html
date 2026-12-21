@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl" class="yg-loading">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' http: https:; media-src 'self' blob: http: https:; worker-src 'self' blob:; frame-src http: https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>بینینی یاری | یاریگا یاری</title>
+<meta name="theme-color" content="#07111a">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="یاریگا یاری — پەخشی ڕاستەوخۆی یارییەکانی تۆپی پێ بە خێرایی و بێ وەستان، ئەنجامی یاری و خشتەی یارییەکان.">
+<meta property="og:title" content="یاریگا یاری">
+<meta property="og:description" content="یاریگا یاری — پەخشی ڕاستەوخۆی یارییەکانی تۆپی پێ بە خێرایی و بێ وەستان، ئەنجامی یاری و خشتەی یارییەکان.">
+<meta property="og:image" content="/img/logo-512.png">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://yarigagame-default-rtdb.firebaseio.com" crossorigin>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;800&family=Noto+Sans+Arabic:wght@400;500;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/css/style.css">
+<noscript><style>html.yg-loading{overflow:auto}html.yg-loading body>*{visibility:visible!important}#ygLoader{display:none!important}</style></noscript>
+<script src="/js/theme.js"></script>
+<script src="/js/loader.js"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js">
+<script src="/js/antiads.js"></script>
+<script defer src="/js/common.js"></script>
+<script defer src="/js/db.js"></script>
+<script defer src="/js/hlsplayer.js"></script>
+<script defer src="/js/blocks.js"></script>
+<script defer src="/js/share.js"></script>
+<script defer src="/js/watch.js"></script>
+</head>
+<body>
+
+<div id="ygLoader" role="status" aria-live="polite">
+  <div class="lt">یاریگا<b>یاری</b></div>
+  <i class="spin"></i>
+  <div class="ls">بارکردنی یاری...</div>
+</div>
+
+<header class="site-header compact">
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="Dark / Light mode" aria-pressed="true">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 21.2 15a.6.6 0 0 0-.7-.8z" fill="currentColor"/></svg>
+  </button>
+  <div class="container"><a href="/" class="logo-t">یاریگا<b>یاری</b></a></div>
+</header>
+
+<main class="container narrow">
+  <a href="/" class="back">→ گەڕانەوە بۆ یارییەکان</a>
+
+  <div class="watch-card">
+    <div class="badge b-live" id="status" style="display:none"></div>
+    <div class="teams">
+      <div class="team"><div class="team-badge" id="homeBadge"></div><span id="homeName">...</span></div>
+      <div class="vs">VS</div>
+      <div class="team"><div class="team-badge" id="awayBadge"></div><span id="awayName">...</span></div>
+    </div>
+    <div class="meta"><span>🕙 <span id="time"></span></span></div>
+  </div>
+
+  <div id="viewersBox" class="vbox-lg" style="display:none"><div>👁️ بینەرانی ڕاستەوخۆی یاری: <b id="vTotal">0</b></div><div class="vsrv" id="vSrv"></div></div>
+
+  <div class="title">📺 کەناڵە پەخشکەرەکان <button id="shareBtn" class="ch sh" type="button" style="margin-inline-start:auto;padding:6px 14px;font-size:13px;display:none">⤴ Share / Embed</button></div>
+  <div class="chs" id="channelsBar"><button class="ch skel" type="button" disabled>...</button></div>
+
+  <div class="player">
+    <iframe id="streamFrame" src="about:blank" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" scrolling="no"
+            sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="no-referrer"></iframe>
+    <div class="pwm">website: www.yarigagame.cyou</div>
+    <div class="pnote"><i class="spin"></i><span>بارکردنی پەخش...</span></div>
+  </div>
+  <div id="cbAdmin" class="admbox" style="display:none"></div>
+  <a class="tg-btn" id="tgBtn" href="https://t.me/+0Uih-VaAEWBlODRi" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M9.8 15.6 9.6 19c.4 0 .6-.2.8-.4l2-1.9 4.2 3.1c.8.4 1.3.2 1.5-.7L21.1 5.6c.3-1.1-.4-1.6-1.2-1.3L2.6 10.9c-1.1.4-1.1 1.1-.2 1.4l4.400 1.400 10.200-6.400c.5-.3.900-.1.500.2z"/></svg>
+    <span>کلیک بکە بۆ بەشداری لە کەناڵی تیلیگرام</span>
+  </a>
+  <div id="chAdmin" class="admbox" style="display:none"></div>
+  <p class="hint">ⓘ ئەگەر پەخشەکە وەستا، کەناڵێکی تر لە لیستەکەی سەرەوە تاقی بکەرەوە.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <a href="/" class="logo-t">یاریگا<b>یاری</b></a>
+    <p>پلاتفۆرمێکی پرۆفیشناڵ بۆ بینینی پەخشی ڕاستەوخۆی یارییەکانی تۆپی پێ، لەگەڵ چەندین کەناڵی پەخشکەر و کوالیتی بەرز.</p>
+    <div class="copy">© 2026 یاریگا یاری — هەموو مافەکان پارێزراون</div>
+  </div>
+</footer>
+
+</body>
+</html>

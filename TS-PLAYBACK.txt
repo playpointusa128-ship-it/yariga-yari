@@ -1,0 +1,15 @@
+YARIGA YARI — Direct MPEG-TS playback (free browser-side option)
+
+Admin accepts HLS .m3u8 URLs and MPEG-TS URLs (.ts, /live.php endpoints, or URLs explicitly marked type/format/output=ts).
+M3U8 is played through hls.js and the existing Netlify HLS proxy. TS is played directly in the visitor browser using mpegts.js over Media Source Extensions.
+
+This does NOT transmux TS into a public .m3u8 playlist. It is a free no-VPS playback path only.
+
+Requirements/limitations:
+- Source must be a browser-compatible MPEG-TS stream (commonly H.264 video + AAC audio).
+- Source host must allow cross-origin browser requests (CORS).
+- HTTPS pages cannot load insecure HTTP streams due to mixed-content rules.
+- Browser/device must support Media Source Extensions and the stream codecs; iOS/Safari support varies by version.
+- Provider authentication, DRM, geo restrictions, and access controls are not bypassed.
+- No browser player can guarantee uninterrupted playback or preserve operation when the source server itself fails.
+- mpegts.js is loaded from jsDelivr CDN when a TS stream is selected.

@@ -1,0 +1,316 @@
+/* =====================================================
+   یاریگا یاری — شەوی یاریگا (Dark بنەڕەتی + Light)
+===================================================== */
+:root{
+  --p:#12b5d8; --p2:#0a7fc4; --pglow:rgba(18,181,216,.35);
+  --bg:#07111a; --bg2:#0b1a27; --card:#0f202f; --card2:#132a3c;
+  --tx:#eaf4fa; --mu:#8ba5b9; --bd:#1d3a50;
+  --red:#ff5a5f; --redbg:rgba(255,90,95,.14); --redbd:rgba(255,90,95,.55);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --hdr1:#0c2234; --hdr2:#07111a; --line:rgba(255,255,255,.06);
+  --inp:#162a3b; --amber:#fbbf24;
+  color-scheme:dark;
+}
+html[data-theme="light"]{
+  --bg:#f3f7fb; --bg2:#e9f0f6; --card:#ffffff; --card2:#f4f8fb;
+  --tx:#0e1b2a; --mu:#5d7488; --bd:#dbe5ee;
+  --red:#e11d2e; --redbg:#fee2e2; --redbd:#fca5a5;
+  --shadow:0 8px 24px rgba(15,40,70,.08);
+  --hdr1:#ffffff; --hdr2:#eaf5fb; --line:rgba(10,127,196,.09);
+  --inp:#ffffff; --amber:#b45309; --pglow:rgba(18,181,216,.28);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{font-family:'Noto Sans Arabic','Tajawal',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55;min-height:100vh;display:flex;flex-direction:column;transition:background .25s,color .25s}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+main{flex:1}
+.container{width:100%;max-width:1100px;margin:0 auto;padding:0 16px}
+.container.narrow{max-width:980px}
+
+/* ===== هێدەر: هێڵەکانی یاریگا ===== */
+.site-header{position:relative;text-align:center;padding:26px 0 22px;border-bottom:1px solid var(--bd);
+  background:
+    radial-gradient(circle at 50% 135%,transparent 0 56px,var(--line) 57px 59px,transparent 60px),
+    linear-gradient(var(--line) 0 0) 50% 100%/100% 2px no-repeat,
+    linear-gradient(180deg,var(--hdr1),var(--hdr2))}
+.site-header::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--p2),var(--p),var(--p2))}
+.site-header.compact{padding:16px 0 14px}
+.logo-ic{width:52px;height:52px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 0 0 5px var(--pglow),0 8px 22px var(--pglow)}
+.logo-t{font-family:'Noto Kufi Arabic','Noto Sans Arabic',sans-serif;font-size:30px;font-weight:800;color:var(--tx);letter-spacing:0}
+.logo-t b{color:var(--p)}
+.compact .logo-t{font-size:24px}
+.slogan{color:var(--mu);font-size:13px;margin-top:2px}
+
+.theme-btn{position:absolute;top:14px;left:14px;z-index:20;width:40px;height:40px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--p);display:grid;place-items:center;cursor:pointer;transition:.2s;box-shadow:var(--shadow)}
+.theme-btn:hover{transform:translateY(-1px)}
+.theme-btn[aria-pressed="true"]{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border-color:transparent;box-shadow:0 6px 18px var(--pglow)}
+.theme-btn:focus-visible,.dtab:focus-visible,.tg-btn:focus-visible,.card:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+
+/* ===== عناوين ===== */
+.title{display:flex;align-items:center;gap:10px;margin:22px 0 14px;font-family:'Noto Kufi Arabic','Noto Sans Arabic',sans-serif;font-size:19px;font-weight:800}
+.title::before{content:"";width:5px;height:22px;border-radius:3px;background:linear-gradient(var(--p),var(--p2))}
+
+/* ===== تابی ڕۆژەکان (بچووک، هەموو نووسینەکە دیار) ===== */
+.daytabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:18px 0 4px;padding:5px;background:var(--bg2);border:1px solid var(--bd);border-radius:16px}
+.dtab{border:0;background:transparent;color:var(--mu);font-size:clamp(11.5px,3.3vw,14px);font-weight:700;padding:10px 2px;border-radius:12px;cursor:pointer;transition:.2s;line-height:1.35;white-space:nowrap}
+.dtab.active{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;box-shadow:0 6px 16px var(--pglow)}
+
+/* ===== کارتی یاری ===== */
+.grid{display:grid;grid-template-columns:1fr;gap:16px;padding-bottom:30px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:940px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+.card{display:block;position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--bd);border-radius:22px;padding:16px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s;overflow:hidden}
+a.card:hover{border-color:var(--p)}
+.card:active{transform:scale(.985)}
+.card.live{border-color:var(--redbd);box-shadow:var(--shadow),0 0 0 1px var(--redbd),0 0 28px -6px var(--redbd)}
+.top{display:flex;justify-content:flex-start;margin-bottom:10px;min-height:0}
+.top:empty{display:none}
+.badge{padding:4px 12px;border-radius:20px;display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;white-space:nowrap}
+.b-live{background:var(--redbg);color:var(--red);border:1px solid var(--redbd)}
+.b-soon{background:rgba(251,191,36,.14);color:var(--amber)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pl 1.2s infinite;display:inline-block}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(255,90,95,.65)}100%{box-shadow:0 0 0 8px rgba(255,90,95,0)}}
+
+.teams{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.team{flex:1;text-align:center;font-weight:800;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.team-badge{width:62px;height:62px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;border:2px solid var(--bd);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.team-badge.has-logo{background:#fff;padding:8px}
+.team-badge img{width:100%;height:100%;object-fit:contain}
+.vs{font-weight:800;color:var(--mu);font-size:12px;background:var(--bg2);border:1px solid var(--bd);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;flex-shrink:0}
+.meta{display:flex;justify-content:space-between;color:var(--mu);font-size:13px;font-weight:600;padding-top:12px;border-top:1px dashed var(--bd)}
+.cta{margin-top:14px;text-align:center;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;padding:12px;border-radius:14px;font-weight:800;font-size:14px;box-shadow:0 6px 16px var(--pglow)}
+
+.empty{display:none;text-align:center;color:var(--mu);padding:40px 0;font-weight:700;font-size:15px}
+.empty.show{display:block}
+
+/* ===== بارکردنی یاری ===== */
+.loading{display:none;text-align:center;color:var(--mu);padding:48px 0 60px;font-weight:700}
+.loading.show{display:block}
+.spin{display:block;width:42px;height:42px;margin:0 auto 14px;border-radius:50%;border:4px solid var(--bd);border-top-color:var(--p);animation:rot .9s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* ===== لاپەڕەی بینین ===== */
+.back{display:inline-flex;align-items:center;gap:6px;margin:18px 0 14px;color:var(--p);font-weight:700;font-size:14px}
+.watch-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--bd);border-radius:22px;padding:20px 16px 16px;box-shadow:var(--shadow);text-align:center}
+.watch-card .badge{margin-bottom:16px}
+.watch-card .teams{margin-bottom:0}
+.watch-card .team{font-size:15px}
+.watch-card .team-badge{width:72px;height:72px;margin-bottom:8px;font-size:26px;border-width:3px}
+.watch-card .vs{width:42px;height:42px;font-size:14px}
+.watch-card .meta{justify-content:center;gap:18px;flex-wrap:wrap;margin-top:16px}
+
+.chs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.chs::-webkit-scrollbar{display:none}
+.ch{flex:0 0 auto;background:var(--card);border:1.5px solid var(--bd);border-radius:999px;padding:10px 18px;color:var(--tx);font-size:14px;font-weight:700;cursor:pointer;transition:.2s}
+.ch.active{background:linear-gradient(135deg,var(--p),var(--p2));border-color:transparent;color:#fff;box-shadow:0 6px 16px var(--pglow)}
+
+.player{--yg-crop:59px;--yg-fh:1;--yg-tp:0px;--yg-bt:0px;position:relative;width:100%;margin-left:auto;margin-right:auto;margin-top:calc(6px + var(--yg-tp));padding-top:max(60px,calc(125% * var(--yg-fh) + var(--yg-bt) - var(--yg-tp)));border-radius:18px;overflow:hidden;background:#06121b;border:2px solid var(--bd);box-shadow:var(--shadow)}
+/* لینکی پەخش بەرز دەکرێتەوە (بە بڕی --yg-crop) و بەشی سەرەوەی ناو پلەیەرەکە (Server 1 / Server 2) دەبڕدرێت؛ چوارچێوەکە هەر وەک خۆیەتی */
+.player iframe{position:absolute;left:0;right:0;top:calc(-1 * var(--yg-crop));bottom:auto;width:100%;height:calc(100% + var(--yg-crop));border:0}
+.pnote{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;padding:20px;color:#fff;font-weight:700;background:#06121b}
+.pnote .spin{margin:0;border-color:rgba(255,255,255,.18);border-top-color:var(--p)}
+
+/* چوارچێوەی پەخش: ٤:٥ (پانی:بەرزی) */
+@media(min-width:701px){body:not(.pl) .player:not(.ygpfs),body:not(.pl) .player.hls:not(.ygpfs):not(:fullscreen){width:min(100%,560px)!important;height:auto!important;padding-top:0!important;aspect-ratio:4/5}}
+
+/* ناوچەی کلیک نەمان (Block): بۆ بینەر نادیارە، بەڵام کلیک لەسەری کار ناکات */
+#ygCbLayer{position:absolute;inset:0;z-index:30;pointer-events:none}
+.ygcb{position:absolute;background:transparent;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.ygcb.adm{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:2px dashed #fbbf24;background:rgba(251,191,36,.18);touch-action:none;cursor:move}
+.ygcb.adm.sel{outline:2px solid #38bdf8;background:rgba(56,189,248,.24)}
+.ygcb .ygh{display:none;position:absolute;right:-2px;bottom:-2px;width:34px;height:34px;background:#38bdf8;border-radius:10px 0 0 0;cursor:nwse-resize;touch-action:none}
+.ygcb.adm.sel .ygh{display:block}
+
+/* شاشەی "بارکردنی یاری": تا ئامادە نەبێت هەموو ماڵپەڕەکە شاراوەیە (بێ گلیچ) */
+html.yg-loading{overflow:hidden}
+html.yg-loading body>*:not(#ygLoader){visibility:hidden!important}
+#ygLoader{position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  background:radial-gradient(ellipse 90% 35% at 50% 0,var(--pglow),transparent 70%),var(--bg);transition:opacity .4s}
+#ygLoader.out{opacity:0;pointer-events:none}
+#ygLoader .lt{font-family:'Noto Kufi Arabic','Noto Sans Arabic',sans-serif;font-size:30px;font-weight:800;color:var(--tx)}
+#ygLoader .lt b{color:var(--p)}
+#ygLoader .spin{margin:0;width:46px;height:46px}
+#ygLoader .ls{color:var(--mu);font-weight:700;font-size:15px}
+
+/* دووگمەی تیلیگرام */
+.tg-btn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#2aabee,#1c86c9);color:#fff;font-weight:800;font-size:15px;box-shadow:0 8px 22px rgba(42,171,238,.35);transition:transform .2s}
+.tg-btn:active{transform:scale(.98)}
+.tg-btn svg{flex-shrink:0}
+.hint{text-align:center;color:var(--mu);font-size:13px;margin:16px 0 30px}
+
+/* ===== فوتەر ===== */
+.site-footer{background:var(--bg2);border-top:1px solid var(--bd);color:var(--mu);padding:28px 0 18px;text-align:center;margin-top:10px}
+.site-footer .logo-t{font-size:22px}
+.site-footer p{font-size:13px;margin:10px auto;max-width:480px}
+.copy{border-top:1px solid var(--bd);margin-top:16px;padding-top:14px;font-size:12px}
+
+/* ===== دژە ڕیکلام (CSS) ===== */
+ins.adsbygoogle,[id^="ad-"],[id^="ads-"],[id*="popup"],[class^="ad-"],[class*=" ad-"],
+[class*="adsbygoogle"],[class*="popup"],[class*="sponsor"],[class*="banner-ad"],[class*="popunder"],
+a[href*="doubleclick"],a[href*="googlesyndication"],a[href*="adservice"],
+body>iframe,body>ins,body>object,body>embed{display:none!important;visibility:hidden!important;width:0!important;height:0!important}
+
+/* ===== کۆنتڕۆڵی بەڕێوەبەر ===== */
+.cardwrap{position:relative}
+.admbox{background:var(--card);border:1.5px dashed var(--p);border-radius:14px;padding:12px;margin:10px 0}
+.admt{text-align:center;font-weight:800;color:var(--p);font-size:13px;margin-bottom:6px}
+.admmsg{text-align:center;font-size:12px;min-height:16px;margin-bottom:6px}
+.admrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.admbar{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.admb{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700;cursor:pointer;color:var(--tx)}
+.admb.wide{flex:1;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border:0}
+.admbox select,.admform select,.admform input,.chrow input{border:1px solid var(--bd);border-radius:8px;padding:7px;font-size:13px;font-family:inherit;background:var(--inp);color:var(--tx)}
+.admmodal{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:500;overflow-y:auto;display:flex;align-items:flex-start;justify-content:center;padding:14px}
+.admform{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:14px;width:100%;max-width:460px}
+.admform h3{text-align:center;color:var(--p);margin-bottom:8px}
+.admf{display:block;margin-bottom:8px}.admf span{display:block;font-size:12px;color:var(--mu);margin-bottom:3px}.admf input,.admf select{width:100%}
+.chrow{display:flex;gap:6px;margin-bottom:6px}.chrow input{min-width:0}.chrow input:first-child{flex:1}.chrow input:nth-child(2){flex:2}
+
+.admdark{background:#0b1620;border:1px dashed #38bdf8;border-radius:12px;padding:12px;color:#e2e8f0}
+.admdark .admt{color:#a3e635;font-size:12px}
+.admdark .admmsg{color:#4ade80}
+.admsec{background:#111e28;border:1px solid #1f3545;border-radius:10px;padding:10px;margin-bottom:10px}
+.admsec-t{font-size:13px;font-weight:800;color:#38bdf8;margin-bottom:8px}
+.admdark .admf span{color:#94a3b8}
+.admdark select,.admdark input[type=text]{width:100%;background:#162432;color:#fff;border:1px solid #2a4359;border-radius:8px;padding:8px;font-size:12px;font-family:inherit}
+.admdark input::placeholder{color:#64748b}
+.admgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.admgrid2{display:flex;gap:6px;margin-bottom:8px}
+.admwrap{display:flex;flex-wrap:wrap;gap:6px}
+.admprev{display:flex;align-items:center;justify-content:space-around;background:#0e1720;border:1px solid #1f3545;border-radius:10px;padding:8px;margin-bottom:8px;text-align:center}
+.admprev img{width:44px;height:44px;object-fit:contain;border-radius:50%;background:#162432;padding:3px}
+.admprev div div{font-size:11px;font-weight:700;color:#e2e8f0;margin-top:3px}
+.admprev b{color:#38bdf8;font-size:13px}
+.admx{border:1px solid transparent;border-radius:8px;padding:9px 6px;font-size:11px;font-weight:700;cursor:pointer;color:#fff;font-family:inherit;flex:1;min-width:110px}
+.admx.wide{flex:1;width:100%;font-size:12px}
+.admx.blue{background:linear-gradient(135deg,#0284c7,#0369a1);border-color:#38bdf8}
+.admx.amber{background:linear-gradient(135deg,#d97706,#92400e);border-color:#fbbf24}
+.admx.indigo{background:linear-gradient(135deg,#2563eb,#1e40af);border-color:#60a5fa}
+.admx.gray{background:linear-gradient(135deg,#64748b,#334155);border-color:#94a3b8}
+.admx.g{background:linear-gradient(135deg,#16a34a,#15803d);border-color:#4ade80}
+.admx.red{background:linear-gradient(135deg,#ef4444,#b91c1c)}
+.admx.cyan{background:linear-gradient(135deg,#06b6d4,#0e7490)}
+.admx.green{background:linear-gradient(135deg,#10b981,#047857)}
+.admx.violet{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+.admx.orange{background:linear-gradient(135deg,#f59e0b,#b45309)}
+.admx:disabled{cursor:not-allowed}
+
+/* ===== بینەرانی ڕاستەقینە ===== */
+.vbox{margin-top:10px;background:#0b1620;border:1px solid #38bdf8;border-radius:10px;padding:6px 10px;text-align:center;font-size:12px;font-weight:700;color:#cbd5e1}
+.vbox .vc{color:#38bdf8;font-weight:800}
+.vbox-lg{background:#0b1620;border:2px solid #38bdf8;border-radius:14px;padding:10px 12px;margin-top:14px;color:#cbd5e1;font-weight:700;font-size:13px;text-align:center}
+.vbox-lg b{color:#38bdf8;font-size:16px}
+.vsrv{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;border-top:1px dashed #1f3545;padding-top:8px}
+.vchip{background:#0e1720;border:1px solid #1f3545;border-radius:8px;padding:3px 9px;font-size:11px;color:#94a3b8}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== دۆخی تایبەت ===== */
+.localbar{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;border-radius:10px;padding:8px 10px;margin-bottom:8px;text-align:center;font-size:12px;font-weight:800}
+.admx.indigo{min-height:38px}
+.chlabel{color:var(--p);font-weight:800;direction:ltr;unicode-bidi:plaintext}
+
+/* ===== sandbox ===== */
+.chrow{flex-wrap:wrap}
+.chrow .nsb{flex:1 1 100%;font-size:12px;font-weight:700;opacity:.85;display:flex;align-items:center;gap:6px}
+.chrow .nsb input{width:auto!important;flex:0 0 auto!important}
+
+/* ===== لاپەڕەی تەنها-پلەیەر (/p/...) ===== */
+body.pl{height:100vh;height:100dvh;min-height:0;overflow:hidden;margin:0}
+html:has(body.pl){height:100%;overflow:hidden}
+.pl .pbar{direction:ltr;flex:0 0 auto;padding:8px 8px 0;background:var(--bg)}
+.pl .chs{padding:2px 2px 8px;gap:8px}
+.pl .ch{padding:8px 16px;font-size:13px}
+.pl .ch.sh{background:var(--card2)}
+.pl .ch.srv.active{background:#12b34a;border-color:transparent;box-shadow:0 4px 14px rgba(18,179,74,.4)}
+.pl .player{flex:1 1 auto;height:auto!important;width:100%!important;padding-top:0!important;margin:0!important;border-radius:0;border:0;box-shadow:none}
+.pwm{position:absolute;left:50%;top:78%;transform:translate(-50%,-50%);z-index:40;white-space:nowrap;text-align:center;direction:ltr;color:#fff;font-weight:600;font-size:clamp(14px,4vw,20px);background:none;pointer-events:none;text-shadow:0 1px 3px #000}
+/* Share & Embed */
+.shm{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:14px;direction:ltr}
+.shm[hidden]{display:none}
+.shbox{width:100%;max-width:460px;max-height:92vh;overflow:auto;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.shtop{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin-bottom:6px}
+.shx{border:0;background:transparent;color:var(--mu);font-size:18px;cursor:pointer}
+.shp{color:var(--mu);font-size:12.5px;margin:4px 0 12px;direction:rtl;text-align:right}
+.shf{background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:10px;margin-bottom:10px}
+.shh{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;margin-bottom:8px}
+.shc{border:1px solid var(--bd);background:var(--card2);color:var(--tx);border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.shc.done{background:#12b34a;border-color:transparent;color:#fff}
+.shf textarea{width:100%;box-sizing:border-box;resize:none;background:var(--bg);color:#4ade80;border:1px solid var(--bd);border-radius:10px;padding:8px;font:12px/1.4 ui-monospace,Menlo,monospace}
+
+/* سڕینەوەی شوێن: بێ ڕەنگ، تەنها شێواندنی ئەوەی لە پشتییەتی (blur) */
+.ygcb.yger{background:transparent}
+.ygcb.yger.adm,.ygcb.yger.adm.sel{background:transparent}
+.ygcb.yger.adm{outline:2px dashed #f472b6}
+.ygcb.yger.adm.sel{outline:2px solid #38bdf8}
+
+/* ===== دووگمەی زانیاری (سەرەوە، لای ڕاست) + لاپەڕەی زانیاری ===== */
+.info-btn{position:absolute;top:14px;right:14px;z-index:20;height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--p);display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;box-shadow:var(--shadow);transition:.2s}
+.info-btn:hover{transform:translateY(-1px)}
+.info-btn svg{flex-shrink:0}
+.info-card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px 16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.info-card h2{font-family:'Noto Kufi Arabic','Noto Sans Arabic',sans-serif;font-size:16px;font-weight:800;color:var(--p);margin-bottom:8px}
+.info-card p{font-size:14px;line-height:1.9;color:var(--tx)}
+.info-card p b{color:var(--p)}
+
+/* پلەیەری m3u8 */
+.prxbox{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;margin:8px 0;flex:1 1 100%}
+.prxbox .prxin{width:100%;border:1px solid var(--bd);border-radius:8px;padding:8px;font-size:13px;background:var(--inp);color:var(--tx)}
+.player.hls .pnote{z-index:10}
+
+/* ===== پلەیەری m3u8: کۆنتڕۆڵی تایبەت ===== */
+.player.hls iframe{visibility:hidden}
+#ygHls{position:absolute;inset:0;z-index:5;background:#000;direction:ltr;user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow:hidden}
+#ygHls video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+#ygHls button{font-family:inherit;-webkit-tap-highlight-color:transparent;outline:0}
+#ygHls svg{width:100%;height:100%;fill:currentColor;display:block}
+#ygHls .ygbar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:6px;padding:26px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.72));opacity:0;transform:translateY(6px);transition:opacity .22s,transform .22s;pointer-events:none}
+#ygHls.ui .ygbar{opacity:1;transform:none;pointer-events:auto}
+#ygHls .ygsp2{flex:1}
+#ygHls .ygb{width:40px;height:40px;padding:9px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;transition:background .15s,transform .1s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#ygHls .ygb:active{transform:scale(.9);background:rgba(255,255,255,.28)}
+@media(hover:hover){#ygHls .ygb:hover{background:rgba(255,255,255,.24)}}
+#ygHls .yglive{display:flex;align-items:center;gap:7px;height:32px;padding:0 13px;border:0;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.8px;color:#fff;cursor:pointer;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#ygHls .yglive i{width:8px;height:8px;border-radius:50%;background:#9aa4b2}
+#ygHls .yglive.on{background:rgba(229,35,63,.92)}
+#ygHls .yglive.on i{background:#fff;animation:ygblink 1.6s ease-in-out infinite}
+#ygHls .yglive.off{background:rgba(255,255,255,.2)}
+#ygHls .yglive.off i{background:#e5233f}
+@keyframes ygblink{50%{opacity:.35}}
+#ygHls .ygbig{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;padding:19px 17px 19px 21px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#0a1020;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#ygHls .ygsp{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border:4px solid rgba(255,255,255,.22);border-top-color:#fff;border-radius:50%;animation:ygrot .9s linear infinite;display:none;pointer-events:none}
+@keyframes ygrot{to{transform:rotate(360deg)}}
+#ygHls .ygun{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:60;align-items:center;gap:8px;white-space:nowrap;background:rgba(10,16,32,.82);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 18px 9px 12px;font-size:14px;font-weight:800;cursor:pointer;display:none;animation:ygpulse 1.5s ease-in-out infinite}
+#ygHls .ygun svg{width:20px;height:20px}
+@keyframes ygpulse{50%{transform:translateX(-50%) scale(1.06)}}
+.player.hls .pnote{z-index:10}
+/* گەورەی پلەیەر: ٤:٥ */
+body:not(.pl) .player.hls{height:0;padding-top:125%}
+
+/* فول سکرین */
+html body:not(.pl) .player.hls:fullscreen,.player.hls:fullscreen{padding-top:0!important;height:100%!important;width:100%!important;margin:0!important;border:0!important;border-radius:0!important;background:#000}
+html body:not(.pl) .player.hls:-webkit-full-screen,.player.hls:-webkit-full-screen{padding-top:0!important;height:100%!important;width:100%!important;margin:0!important;border:0!important;border-radius:0!important;background:#000}
+.player.hls.ygpfs{position:fixed!important;z-index:2147483000;inset:0;margin:0!important;border:0!important;border-radius:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;padding-top:0!important;background:#000}
+.player.hls.ygpfs.ygrot{inset:auto!important;top:0!important;left:100%!important;width:100vh!important;height:100vw!important;transform-origin:0 0;transform:rotate(90deg)}
+.player.hls:fullscreen .pwm,.player.hls.ygpfs .pwm{top:auto;bottom:70px;transform:translateX(-50%);font-size:14px;opacity:.7}
+.player.hls .pwm{top:12px;bottom:auto;transform:translateX(-50%);font-size:12px;opacity:.7}
+.player.hls:fullscreen .pwm,.player.hls.ygpfs .pwm{top:14px;bottom:auto;font-size:13px}
+
+/* مینیوی کوالیتی */
+#ygHls .ygmenu{position:absolute;right:10px;bottom:56px;z-index:30;min-width:150px;max-height:calc(100% - 70px);overflow:auto;background:rgba(12,18,34,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:5px;box-shadow:0 10px 30px rgba(0,0,0,.55);direction:ltr;text-align:left}
+#ygHls .ygmenu .yqt{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#8a94ad;padding:6px 10px 3px}
+#ygHls .ygmenu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;background:none;border:0;color:#fff;font-size:14px;font-weight:700;padding:8px 10px;border-radius:9px;cursor:pointer;text-align:left}
+#ygHls .ygmenu button.on{background:rgba(255,255,255,.14)}
+#ygHls .ygmenu button .ck{opacity:0;font-size:13px}
+#ygHls .ygmenu button.on .ck{opacity:1;color:#4ade80}
+#ygHls .ygmenu small{color:#9aa4b2;font-weight:600;font-size:12px;margin-left:4px}
+
+#ygHls svg[fill=none]{fill:none}
+#ygHls .ygmenu{display:grid;grid-template-columns:1fr 1fr;gap:4px;min-width:196px;padding:6px;bottom:54px;max-height:calc(100% - 64px)}
+#ygHls .ygmenu .yqt{display:none}
+#ygHls .ygmenu button{padding:8px 10px;font-size:13.5px}
+#ygHls .ygmenu .yqn{grid-column:1/-1;font-size:12px;color:#9aa4b2;padding:6px 10px;white-space:nowrap}
+#ygHls .yglive{pointer-events:none;cursor:default}

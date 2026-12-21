@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl" class="yg-loading">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' http: https:; media-src 'self' blob: http: https:; worker-src 'self' blob:; frame-src http: https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>یاریگا یاری | پەخشی ڕاستەوخۆی یارییەکان</title>
+<meta name="theme-color" content="#07111a">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="یاریگا یاری — پەخشی ڕاستەوخۆی یارییەکانی تۆپی پێ بە خێرایی و بێ وەستان، ئەنجامی یاری و خشتەی یارییەکان.">
+<meta property="og:title" content="یاریگا یاری">
+<meta property="og:description" content="یاریگا یاری — پەخشی ڕاستەوخۆی یارییەکانی تۆپی پێ بە خێرایی و بێ وەستان، ئەنجامی یاری و خشتەی یارییەکان.">
+<meta property="og:image" content="/img/logo-512.png">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://yarigagame-default-rtdb.firebaseio.com" crossorigin>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;800&family=Noto+Sans+Arabic:wght@400;500;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="css/style.css">
+<noscript><style>html.yg-loading{overflow:auto}html.yg-loading body>*{visibility:visible!important}#ygLoader{display:none!important}</style></noscript>
+<script src="js/theme.js"></script>
+<script src="js/loader.js"></script>
+<script src="js/antiads.js"></script>
+<script defer src="js/common.js"></script>
+<script defer src="js/db.js"></script>
+<script defer src="js/leagues.js"></script>
+<script defer src="js/data.js"></script>
+<script defer src="js/main.js"></script>
+</head>
+<body>
+
+<div id="ygLoader" role="status" aria-live="polite">
+  <div class="lt">یاریگا<b>یاری</b></div>
+  <i class="spin"></i>
+  <div class="ls">بارکردنی یاری...</div>
+</div>
+
+<header class="site-header">
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="Dark / Light mode" aria-pressed="true">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 21.2 15a.6.6 0 0 0-.7-.8z" fill="currentColor"/></svg>
+  </button>
+  <a id="infoBtn" class="info-btn" href="/info.html" aria-label="زانیاری">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+    <span>زانیاری</span>
+  </a>
+  <div class="container">
+    <div class="logo-ic">⚽</div>
+    <a href="index.html" class="logo-t">یاریگا<b>یاری</b></a>
+    <p class="slogan">شوێنی پرۆفیشناڵ بۆ پەخشی ڕاستەوخۆ</p>
+  </div>
+</header>
+
+
+
+<main class="container">
+  <div class="daytabs" id="dayTabs">
+    <button class="dtab" data-day="yesterday">یارییەکانی دوێنێ</button>
+    <button class="dtab active" data-day="today">یارییەکانی ئەمڕۆ</button>
+    <button class="dtab" data-day="tomorrow">یارییەکانی سبەینێ</button>
+  </div>
+  <div id="adminBox" class="admbox" style="display:none"></div>
+  <div class="title" id="dayTitle">یارییەکانی ئەمڕۆ</div>
+  <div class="grid" id="matchesGrid"></div>
+  <div class="loading" id="loadingState"><i class="spin"></i><p>بارکردنی یاری...</p></div>
+  <div class="empty" id="emptyState">📅<p>ئەمڕۆ هیچ یارییەک نییە</p></div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <a href="index.html" class="logo-t">یاریگا<b>یاری</b></a>
+    <p>پلاتفۆرمێکی پرۆفیشناڵ بۆ بینینی پەخشی ڕاستەوخۆی یارییەکانی تۆپی پێ، لەگەڵ چەندین کەناڵی پەخشکەر و کوالیتی بەرز.</p>
+    <div class="copy">© 2026 یاریگا یاری — هەموو مافەکان پارێزراون</div>
+  </div>
+</footer>
+<div id="adminLoginWrap" style="display:none;text-align:center;padding:8px"><button id="adminLogin" class="admb" type="button">🔐 بەڕێوەبەر</button></div>
+
+</body>
+</html>

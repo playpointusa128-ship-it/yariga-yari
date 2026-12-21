@@ -1,0 +1,15 @@
+YARIGA YARI — HTTP/HTTPS link compatibility
+
+Accepted link formats:
+- Absolute http:// URLs
+- Absolute https:// URLs
+- Protocol-relative URLs (//host/path), resolved using the current page protocol
+- URLs without a scheme, treated as https:// by default
+- HLS playlist URLs ending in .m3u8, including query strings
+- HTTP(S) iframe/embed URLs (subject to the provider allowing embedding)
+
+Only browser-safe HTTP and HTTPS schemes are accepted. RTMP, RTSP, UDP, file:, data:, javascript:, and other non-web schemes are not playable as ordinary browser URLs.
+
+IMPORTANT: This website is served over HTTPS. Modern browsers block many HTTP subresource requests as mixed content, especially HLS playlists/segments fetched by JavaScript. Adding http: to the site's Content Security Policy only permits the policy; it does NOT override browser mixed-content blocking. Therefore an HTTP stream may be accepted and saved but still fail to play. Without a proxy, relay, or a provider-supplied HTTPS URL, front-end code cannot convert an HTTP-only source into a secure playable stream.
+
+For Hls.js, the third-party provider must allow CORS for the playlist, variant playlists, encryption keys, and every media segment. Native HLS and iframe embedding are also subject to browser and provider restrictions. No player can guarantee that every third-party URL will work.
