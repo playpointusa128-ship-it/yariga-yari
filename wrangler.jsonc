@@ -6,6 +6,6 @@
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/hls-proxy*"]
+    "run_worker_first": ["/api/hls-proxy*", "/m/*", "/p/*"]
   }
 }

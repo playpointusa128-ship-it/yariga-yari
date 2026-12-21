@@ -64,8 +64,19 @@ async function handleProxy(request, env) {
 }
 export default {
   async fetch(request, env) {
-    const url=new URL(request.url);
-    if(url.pathname === "/api/hls-proxy") return handleProxy(request,env);
+    const url = new URL(request.url);
+    if (url.pathname === "/api/hls-proxy") return handleProxy(request, env);
+
+    // Match routes must serve the watch page, not a missing static file.
+    if (url.pathname.startsWith("/m/")) {
+      url.pathname = "/watch.html";
+      return env.ASSETS.fetch(new Request(url.toString(), request));
+    }
+    if (url.pathname.startsWith("/p/")) {
+      url.pathname = "/player.html";
+      return env.ASSETS.fetch(new Request(url.toString(), request));
+    }
+
     return env.ASSETS.fetch(request);
   }
 };
