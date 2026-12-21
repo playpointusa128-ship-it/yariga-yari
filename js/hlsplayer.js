@@ -40,7 +40,7 @@ var YGHls = (function () {
   function finalUrl(url) { return String(url || ''); }
   function proxiedUrl(url) {
     try { var u = new URL(String(url || ''), location.href); if (!/^https?:$/.test(u.protocol)) return String(url || '');
-      var p = new URL('/.netlify/edge-functions/hls-proxy', location.origin); p.searchParams.set('url', u.toString()); return p.toString();
+      var p = new URL('/api/hls-proxy', location.origin); p.searchParams.set('url', u.toString()); return p.toString();
     } catch (e) { return String(url || ''); }
   }
 
